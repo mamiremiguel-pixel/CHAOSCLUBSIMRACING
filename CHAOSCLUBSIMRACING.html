@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0f">
+  <title>CHAOS CLUB — GT7 Racing Team</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --panel: #121720;
+      --panel2: #171d27;
+      --text: #f4f6fb;
+      --muted: #aeb7c6;
+      --red: #ef233c;
+      --gold: #f2c43d;
+      --line: #ffffff20;
+      --width: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+
+    .wrap { width: min(var(--width), calc(100% - 40px)); margin: auto; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .section { padding: 96px 0; }
+    .section-title {
+      margin: 0;
+      font-size: clamp(36px, 6vw, 68px);
+      font-style: italic;
+      font-weight: 950;
+      letter-spacing: -2px;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+    .section-copy {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: #090b0feF;
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 950;
+      letter-spacing: 1px;
+    }
+    .brand b { color: var(--red); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(800px, 88vh);
+      align-items: flex-end;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #080a0eee 0%, #080a0e9c 48%, #080a0e18 100%),
+        linear-gradient(0deg, #090b0f 0%, transparent 50%),
+        url("https://images.unsplash.com/photo-1683335312696-7c907a691828?auto=format&fit=crop&w=2200&q=90")
+        center 52% / cover;
+    }
+    .hero-inner { position: relative; padding: 110px 0 90px; }
+    .hero h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(56px, 11vw, 132px);
+      font-style: italic;
+      font-weight: 1000;
+      letter-spacing: -5px;
+      line-height: .82;
+      text-transform: uppercase;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero-copy { max-width: 580px; color: #d5dbe5; font-size: 18px; line-height: 1.6; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 10px 0 0;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .button.secondary { border: 1px solid #ffffff44; background: #10141bbd; }
+    .button:hover { background: var(--gold); color: #090b0f; }
+
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #10141a;
+    }
+    .ticker-inner {
+      display: flex;
+      width: max-content;
+      gap: 42px;
+      padding: 16px 0;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .championship {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+    .championship-image {
+      min-height: 410px;
+      border-radius: 4px 40px 4px 4px;
+      background:
+        linear-gradient(0deg, #090b0f55, transparent),
+        url("https://images.unsplash.com/photo-1685039933379-446d48ba4aaa?auto=format&fit=crop&w=1600&q=85")
+        center / cover;
+    }
+    .tag {
+      display: inline-block;
+      padding: 8px 11px;
+      border: 1px solid #f2c43d66;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .drivers { background: #0d1015; }
+    .driver-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+    .driver-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px 24px 4px 4px;
+      background: var(--panel);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .driver-card:hover { transform: translateY(-6px); border-color: var(--red); }
+    .driver-image {
+      height: 190px;
+      overflow: hidden;
+      background: #171d27;
+    }
+    .driver-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: car-pan linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes car-pan {
+      from { transform: translateX(5%) scale(1.08); }
+      to { transform: translateX(-5%) scale(1.15); }
+    }
+    .driver-info { padding: 18px; }
+    .driver-number {
+      color: var(--gold);
+      font-size: 40px;
+      font-style: italic;
+      font-weight: 950;
+    }
+    .driver-info h3 {
+      margin: 6px 0;
+      font-size: 25px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+    .driver-info p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 35px;
+    }
+    .story-card {
+      min-height: 260px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, #141a23, #0b0e13);
+    }
+    .story-card h3 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+    .story-card p { color: var(--muted); line-height: 1.7; }
+
+    .film-box {
+      overflow: hidden;
+      margin-top: 32px;
+      border: 1px solid var(--line);
+      border-radius: 5px 30px 5px 5px;
+      background: #000;
+    }
+    .film-box video { display: block; width: 100%; max-height: 680px; }
+    .film-caption { color: var(--muted); font-size: 12px; }
+
+    .live-panel {
+      margin-top: 32px;
+      padding: clamp(22px, 4vw, 42px);
+      border: 1px solid #ef233c88;
+      border-radius: 5px 28px 5px 5px;
+      background: linear-gradient(140deg, #141a22, #0c0e12);
+    }
+    .live-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .live-title {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 48px);
+      font-style: italic;
+      font-weight: 950;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid #f2c43d66;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .live-badge i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .live-grid div {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border-left: 2px solid var(--red);
+      background: #08090c;
+    }
+    .live-grid span, .admin-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+    }
+    .live-grid strong { overflow-wrap: anywhere; }
+    .live-update { color: #d9dfe9; line-height: 1.55; }
+    .admin-form {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .admin-label { color: var(--gold); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 13px;
+    }
+    .form-grid label { display: grid; gap: 7px; color: #d9dfe9; font-size: 12px; }
+    .form-grid input, .form-grid textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #39414b;
+      border-radius: 3px;
+      background: #08090c;
+      color: #fff;
+    }
+    .wide { grid-column: 1 / -1; }
+    .save-button {
+      margin-top: 16px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--red);
+      color: white;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .admin-note { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .crew-card { padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+    .crew-card strong { display: block; color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+    .crew-card p { margin-bottom: 0; color: var(--muted); line-height: 1.6; }
+
+    footer { padding: 38px 0; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-inner strong { color: var(--text); }
+
+    @media (max-width: 1000px) {
+      .driver-grid { grid-template-columns: repeat(3, 1fr); }
+      .championship { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(var(--width), calc(100% - 28px)); }
+      .section { padding: 68px 0; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .hero { min-height: 700px; }
+      .hero h1 { letter-spacing: -2px; }
+      .driver-grid { grid-template-columns: 1fr 1fr; }
+      .story-grid, .crew-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">CHAOS <b>CLUB</b></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#championship">Championship</a>
+        <a href="#drivers">Drivers</a>
+        <a href="#story">Story</a>
+        <a href="#live">Live</a>
+        <a href="#crew">Crew</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Gran Turismo 7 · Esports Racing</p>
+        <h1>Built for<br>the grid.<br><span>Driven by chaos.</span></h1>
+        <p class="hero-copy">
+          Five official drivers. One team identity. CHAOS CLUB takes on
+          Gran Turismo 7 with pace, teamwork and race craft.
+        </p>
+        <a class="button" href="#drivers">Meet the drivers</a>
+        <a class="button secondary" href="#film">Watch our story</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span>CHAOS CLUB</span><span>GT7 WORLD CHAMPIONSHIP</span>
+        <span>RED BULL</span><span>FIVE DRIVERS · ONE GRID</span>
+        <span>CHAOS CLUB</span><span>GT7 WORLD CHAMPIONSHIP</span>
+        <span>RED BULL</span><span>FIVE DRIVERS · ONE GRID</span>
+      </div>
+    </div>
+
+    <section class="section" id="championship">
+      <div class="wrap championship">
+        <div>
+          <p class="eyebrow">The campaign</p>
+          <h2 class="section-title">GT7 World<br>Championship</h2>
+          <p class="section-copy">
+            The GT7 World Championship is where pace, composure and race
+            craft come together. CHAOS CLUB brings five drivers, one team
+            identity and a hunger for every race.
+          </p>
+          <p class="section-copy">
+            Confirmed rounds, results and team news will be shared here as
+            they become available.
+          </p>
+          <span class="tag">NEXT ROUND · TO BE ANNOUNCED</span>
+        </div>
+        <div class="championship-image" role="img" aria-label="Racing car on a circuit"></div>
+      </div>
+    </section>
+
+    <section class="section drivers" id="drivers">
+      <div class="wrap">
+        <p class="eyebrow">Official roster</p>
+        <h2 class="section-title">Meet the drivers</h2>
+        <p class="section-copy">
+          Official CHAOS CLUB drivers. Car models and race stats will be
+          added when confirmed.
+        </p>
+
+        <div class="driver-grid">
+          <article class="driver-card">
+            <div class="driver-image">
+              <img src="https://images.unsplash.com/photo-1683335312696-7c907a691828?auto=format&fit=crop&w=1000&q=85" alt="Racing car on track">
+            </div>
+            <div class="driver-info"><div class="driver-number">#14</div><h3>Miguel</h3><p>GT7 car · Model TBA</p></div>
+          </article>
+          <article class="driver-card">
+            <div class="driver-image">
+              <img src="https://images.unsplash.com/photo-1685039933379-446d48ba4aaa?auto=format&fit=crop&w=1000&q=85" alt="Racing car on track">
+            </div>
+            <div class="driver-info"><div class="driver-number">#53</div><h3>Chais</h3><p>GT7 car · Model TBA</p></div>
+          </article>
+          <article class="driver-card">
+            <div class="driver-image">
+              <img src="https://images.unsplash.com/photo-1748382615987-1dc8d20471c5?auto=format&fit=crop&w=1000&q=85" alt="Racing car on track">
+            </div>
+            <div class="driver-info"><div class="driver-number">—</div><h3>Gazman</h3><p>GT7 car · Model TBA</p></div>
+          </article>
+          <article class="driver-card">
+            <div class="driver-image">
+              <img src="https://images.unsplash.com/photo-1690811200593-8563dfe35e85?auto=format&fit=crop&w=1000&q=85" alt="Racing car on track">
+            </div>
+            <div class="driver-info"><div class="driver-number">#17</div><h3>Kay</h3><p>GT7 car · Model TBA</p></div>
+          </article>
+          <article class="driver-card">
+            <div class="driver-image">
+              <img src="https://images.unsplash.com/photo-1690811121154-b861ea7be886?auto=format&fit=crop&w=1000&q=85" alt="Racing car on track">
+            </div>
+            <div class="driver-info"><div class="driver-number">#93</div><h3>Josh</h3><p>GT7 car · Model TBA</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="wrap">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="section-title">One team.<br>One shared line.</h2>
+        <div class="story-grid">
+          <article class="story-card">
+            <h3>How CHAOS CLUB began</h3>
+            <p>
+              CHAOS CLUB was built around five drivers with a shared love of
+              racing. The team brings its own identity to the grid, grounded
+              in teamwork, practice and the pursuit of cleaner laps.
+            </p>
+          </article>
+          <article class="story-card">
+            <h3>Our partnership</h3>
+            <p>
+              Red Bull is part of the CHAOS CLUB story. The partnership gives
+              the team a bold motorsport identity as it takes on the GT7
+              campaign.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="film">
+      <div class="wrap">
+        <p class="eyebrow">20-second origin film</p>
+        <h2 class="section-title">The CHAOS CLUB story</h2>
+        <div class="film-box">
+          <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1683335312696-7c907a691828?auto=format&fit=crop&w=1600&q=85">
+            <source src="https://video.wixstatic.com/video/43ebc0_9e752643ee0d48d1a8773bf481c629ea/file" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+        </div>
+        <p class="film-caption">
+          Narration and captions included. Racing photos are visual references.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="live">
+      <div class="wrap">
+        <p class="eyebrow">Race control</p>
+        <h2 class="section-title">Live race updates</h2>
+
+        <section class="live-panel" aria-live="polite">
+          <div class="live-head">
+            <div>
+              <p class="eyebrow">CHAOS CLUB / PIT WALL</p>
+              <h3 class="live-title">LIVE RACE DETAILS</h3>
+            </div>
+            <span class="live-badge"><i></i><span id="liveStatus">STANDBY</span></span>
+          </div>
+
+          <div class="live-grid">
+            <div><span>EVENT</span><strong id="liveEvent">No active race announced</strong></div>
+            <div><span>CIRCUIT</span><strong id="liveCircuit">Awaiting confirmation</strong></div>
+            <div><span>LAP</span><strong id="liveLap">—</strong></div>
+            <div><span>LAST UPDATE</span><strong id="liveUpdated">Awaiting first update</strong></div>
+          </div>
+          <p class="live-update" id="liveUpdate">Race updates will appear here when confirmed.</p>
+
+          <form class="admin-form" id="adminForm" hidden>
+            <p class="admin-label">PIT WALL ADMIN · EDIT LIVE DETAILS</p>
+            <div class="form-grid">
+              <label>Event<input name="event" required></label>
+              <label>Circuit<input name="circuit" required></label>
+              <label>Status<input name="status" required></label>
+              <label>Lap<input name="lap"></label>
+              <label class="wide">Race update<textarea name="update" rows="3"></textarea></label>
+            </div>
+            <button class="save-button" type="submit">Save live details</button>
+            <p class="admin-note">
+              Demo editor: updates are saved in this browser only. It is not a
+              protected admin login or a shared live data system.
+            </p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="crew">
+      <div class="wrap">
+        <p class="eyebrow">The people behind the grid</p>
+        <h2 class="section-title">Team crew</h2>
+        <p class="section-copy">
+          Livery designers and racers are part of the CHAOS CLUB effort.
+          Add their names and roles here when the team confirms them.
+        </p>
+        <div class="crew-grid">
+          <article class="crew-card">
+            <strong>LIVERY DESIGN</strong>
+            <p>CHAOS CLUB livery designers · names to be announced</p>
+          </article>
+          <article class="crew-card">
+            <strong>RACE TEAM</strong>
+            <p>Official racers · see the driver lineup above</p>
+          </article>
+          <article class="crew-card">
+            <strong>TEAM PARTNER</strong>
+            <p>Red Bull</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <strong>CHAOS CLUB · GRAN TURISMO 7</strong>
+      <span>Built for the grid. Driven by chaos.</span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "chaos-club-live-race-details";
+
+    function showLiveDetails(details) {
+      document.getElementById("liveStatus").textContent = details.status;
+      document.getElementById("liveEvent").textContent = details.event;
+      document.getElementById("liveCircuit").textContent = details.circuit;
+      document.getElementById("liveLap").textContent = details.lap || "—";
+      document.getElementById("liveUpdated").textContent = details.updated;
+      document.getElementById("liveUpdate").textContent = details.update;
+    }
+
+    const defaults = {
+      event: "No active race announced",
+      circuit: "Awaiting confirmation",
+      status: "STANDBY",
+      lap: "—",
+      update: "Race updates will appear here when confirmed.",
+      updated: "Awaiting first update"
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      showLiveDetails(saved ? { ...defaults, ...JSON.parse(saved) } : defaults);
+    } catch {
+      showLiveDetails(defaults);
+    }
+
+    if (new URLSearchParams(window.location.search).get("pitwall") === "1") {
+      const form = document.getElementById("adminForm");
+      form.hidden = false;
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const current = saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
+        for (const key of ["event", "circuit", "status", "lap", "update"]) {
+          form.elements[key].value = current[key];
+        }
+      } catch {
+        // The form remains ready for a new update.
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const details = {
+          event: String(data.get("event") || defaults.event),
+          circuit: String(data.get("circuit") || defaults.circuit),
+          status: String(data.get("status") || defaults.status),
+          lap: String(data.get("lap") || "—"),
+          update: String(data.get("update") || defaults.update),
+          updated: new Date().toLocaleString()
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(details));
+        } catch {
+          alert("Could not save in this browser.");
+        }
+
+        showLiveDetails(details);
+      });
+    }
+  </script>
+</body>
+</html>
